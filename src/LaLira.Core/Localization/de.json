@@ -757,5 +757,12 @@
   "Purchases are added on its page.": "Die Käufe erfassen Sie auf seiner Seite.",
   "For small portfolios: the overview chart adds them up into one “Others” band.": "Für kleine Depots: Die Grafik der Übersicht zählt sie in einem Band «Übrige» zusammen.",
   "Balance over the last {0} years": "Saldo der letzten {0} Jahre",
-  "Balance since the opening": "Saldo seit der Eröffnung"
+  "Balance since the opening": "Saldo seit der Eröffnung",
+  "Connection lost": "Verbindung unterbrochen",
+  "Reconnecting to the server…": "Die Verbindung zum Server wird wiederhergestellt …",
+  "No connection to the server. Next attempt in {0} s.": "Keine Verbindung zum Server. Nächster Versuch in {0} s.",
+  "The connection couldn't be restored. Try again or reload the page.": "Die Verbindung konnte nicht wiederhergestellt werden. Versuchen Sie es erneut, oder laden Sie die Seite neu.",
+  "The server paused this session.": "Der Server hat diese Sitzung angehalten.",
+  "The session couldn't be resumed. Try again or reload the page.": "Die Sitzung konnte nicht fortgesetzt werden. Versuchen Sie es erneut, oder laden Sie die Seite neu.",
+  "Try again": "Erneut versuchen"
 }

@@ -6,7 +6,7 @@
 //   flip  - the coin flips twice, like one tossed on a counter.
 // The sidebar and sign-in logos play one motion when hovered or focused; a mark with
 // data-motion="once" plays one shortly after it appears, and one with data-motion="loop" keeps
-// playing while it's on the page. Nothing moves when the user asks for reduced motion. Only the
+// playing while it's on the page and the attribute stays. Nothing moves when the user asks for reduced motion. Only the
 // Web Animations API is used: no attribute Blazor renders is changed.
 (() => {
     const LOOP_PAUSE = 700;
@@ -110,6 +110,7 @@
     document.addEventListener("pointerover", trigger);
     document.addEventListener("focusin", trigger);
 
-    new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+    // data-motion is also set and removed by script (the reconnect dialog's logo loops only while it's open).
+    new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-motion"] });
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", scan); else scan();
 })();

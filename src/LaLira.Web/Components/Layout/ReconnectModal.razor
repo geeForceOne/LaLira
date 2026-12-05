@@ -1,31 +1,35 @@
-﻿<script type="module" src="@Assets["Components/Layout/ReconnectModal.razor.js"]"></script>
+﻿@inject Texts T
+@* Shown by Blazor when the connection to the server drops (a restart, an update, a lost network).
+   The template's script (ReconnectModal.razor.js) opens and closes it and switches the visible
+   message through the components-reconnect-* classes; the logo loops while it reconnects. *@
+<script type="module" src="@Assets["Components/Layout/ReconnectModal.razor.js"]"></script>
 
-<dialog id="components-reconnect-modal" data-nosnippet>
-    <div class="components-reconnect-container">
-        <div class="components-rejoining-animation" aria-hidden="true">
-            <div></div>
-            <div></div>
-        </div>
-        <p class="components-reconnect-first-attempt-visible">
-            Rejoining the server...
-        </p>
-        <p class="components-reconnect-repeated-attempt-visible">
-            Rejoin failed... trying again in <span id="components-seconds-to-next-attempt"></span> seconds.
-        </p>
-        <p class="components-reconnect-failed-visible">
-            Failed to rejoin.<br />Please retry or reload the page.
-        </p>
-        <button id="components-reconnect-button" class="components-reconnect-failed-visible">
-            Retry
+<dialog id="components-reconnect-modal" class="reconnect" closedby="none" data-nosnippet aria-labelledby="components-reconnect-title">
+    <div class="reconnect-mark">
+        <BrandMark Size="64" />
+    </div>
+    <h2 id="components-reconnect-title">@T["Connection lost"]</h2>
+    <p class="components-reconnect-first-attempt-visible" role="status">
+        @T["Reconnecting to the server…"]
+    </p>
+    <p class="components-reconnect-repeated-attempt-visible" role="status">
+        @((MarkupString)T["No connection to the server. Next attempt in {0} s.", "<span id=\"components-seconds-to-next-attempt\"></span>"])
+    </p>
+    <p class="components-reconnect-failed-visible">
+        @T["The connection couldn't be restored. Try again or reload the page."]
+    </p>
+    <p class="components-pause-visible">
+        @T["The server paused this session."]
+    </p>
+    <p class="components-resume-failed-visible">
+        @T["The session couldn't be resumed. Try again or reload the page."]
+    </p>
+    <div class="reconnect-actions">
+        <button id="components-reconnect-button" type="button" class="btn btn-primary components-reconnect-failed-visible">
+            @T["Try again"]
         </button>
-        <p class="components-pause-visible">
-            The session has been paused by the server.
-        </p>
-        <p class="components-resume-failed-visible">
-            Failed to resume the session.<br />Please retry or reload the page.
-        </p>
-        <button id="components-resume-button" class="components-pause-visible components-resume-failed-visible">
-            Resume
+        <button id="components-resume-button" type="button" class="btn btn-primary components-pause-visible components-resume-failed-visible">
+            @T["Resume"]
         </button>
     </div>
 </dialog>

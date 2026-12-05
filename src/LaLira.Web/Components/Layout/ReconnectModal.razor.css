@@ -1,157 +1,84 @@
+/* Blazor puts components-reconnect-* state classes on the dialog; each message and button shows
+   only in its state. "show" stays on while the later states are added, so it only counts alone. */
 .components-reconnect-first-attempt-visible,
 .components-reconnect-repeated-attempt-visible,
 .components-reconnect-failed-visible,
 .components-pause-visible,
-.components-resume-failed-visible,
-.components-rejoining-animation {
+.components-resume-failed-visible {
     display: none;
 }
 
-#components-reconnect-modal.components-reconnect-show .components-reconnect-first-attempt-visible,
-#components-reconnect-modal.components-reconnect-show .components-rejoining-animation,
-#components-reconnect-modal.components-reconnect-paused .components-pause-visible,
-#components-reconnect-modal.components-reconnect-resume-failed .components-resume-failed-visible,
-#components-reconnect-modal.components-reconnect-retrying,
-#components-reconnect-modal.components-reconnect-retrying .components-reconnect-repeated-attempt-visible,
-#components-reconnect-modal.components-reconnect-retrying .components-rejoining-animation,
-#components-reconnect-modal.components-reconnect-failed,
-#components-reconnect-modal.components-reconnect-failed .components-reconnect-failed-visible {
+.components-reconnect-show:not(.components-reconnect-retrying, .components-reconnect-failed, .components-reconnect-paused, .components-reconnect-resume-failed) .components-reconnect-first-attempt-visible,
+.components-reconnect-retrying:not(.components-reconnect-failed) .components-reconnect-repeated-attempt-visible,
+.components-reconnect-failed .components-reconnect-failed-visible,
+.components-reconnect-paused .components-pause-visible,
+.components-reconnect-resume-failed .components-resume-failed-visible {
     display: block;
 }
 
-
-#components-reconnect-modal {
-    background-color: white;
-    width: 20rem;
-    margin: 20vh auto;
-    padding: 2rem;
-    border: 0;
-    border-radius: 0.5rem;
-    box-shadow: 0 3px 6px 2px rgba(0, 0, 0, 0.3);
-    opacity: 0;
-    transition: display 0.5s allow-discrete, overlay 0.5s allow-discrete;
-    animation: components-reconnect-modal-fadeOutOpacity 0.5s both;
-    &[open]
-
-{
-    animation: components-reconnect-modal-slideUp 1.5s cubic-bezier(.05, .89, .25, 1.02) 0.3s, components-reconnect-modal-fadeInOpacity 0.5s ease-in-out 0.3s;
-    animation-fill-mode: both;
-}
-
-}
-
-#components-reconnect-modal::backdrop {
-    background-color: rgba(0, 0, 0, 0.4);
-    animation: components-reconnect-modal-fadeInOpacity 0.5s ease-in-out;
-    opacity: 1;
-}
-
-@keyframes components-reconnect-modal-slideUp {
-    0% {
-        transform: translateY(30px) scale(0.95);
-    }
-
-    100% {
-        transform: translateY(0);
-    }
-}
-
-@keyframes components-reconnect-modal-fadeInOpacity {
-    0% {
-        opacity: 0;
-    }
-
-    100% {
-        opacity: 1;
-    }
-}
-
-@keyframes components-reconnect-modal-fadeOutOpacity {
-    0% {
-        opacity: 1;
-    }
-
-    100% {
-        opacity: 0;
-    }
-}
-
-.components-reconnect-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-}
-
-#components-reconnect-modal p {
-    margin: 0;
+/* Laid out like the app's other dialogs (.modal in app.css), narrower and centered. */
+.reconnect {
+    width: calc(100% - 32px);
+    max-width: 380px;
+    margin: auto;
+    padding: 28px 24px 24px;
+    background: var(--sheet);
+    color: var(--ink);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--r-lg);
+    box-shadow: var(--lift);
     text-align: center;
 }
-
-#components-reconnect-modal button {
-    border: 0;
-    background-color: #6b9ed2;
-    color: white;
-    padding: 4px 24px;
-    border-radius: 4px;
+/* The browser focuses the dialog when it opens; the ring belongs on its buttons only. */
+.reconnect:focus,
+.reconnect:focus-visible {
+    outline: none;
 }
 
-    #components-reconnect-modal button:hover {
-        background-color: #3b6ea2;
-    }
-
-    #components-reconnect-modal button:active {
-        background-color: #6b9ed2;
-    }
-
-.components-rejoining-animation {
-    position: relative;
-    width: 80px;
-    height: 80px;
+/* A short drop (a page reload on the server, a network blip) is over before the dialog fades in. */
+.reconnect[open] {
+    animation: reconnect-in 240ms ease-out 400ms both;
+}
+.reconnect::backdrop {
+    background: var(--overlay);
+    animation: reconnect-fade 240ms ease-out 400ms both;
 }
 
-    .components-rejoining-animation div {
-        position: absolute;
-        border: 3px solid #0087ff;
-        opacity: 1;
-        border-radius: 50%;
-        animation: components-rejoining-animation 1.5s cubic-bezier(0, 0.2, 0.8, 1) infinite;
-    }
+.reconnect-mark {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 12px;
+}
 
-        .components-rejoining-animation div:nth-child(2) {
-            animation-delay: -0.5s;
-        }
+.reconnect h2 {
+    margin: 0 0 8px;
+    font-size: var(--t-xl);
+}
 
-@keyframes components-rejoining-animation {
-    0% {
-        top: 40px;
-        left: 40px;
-        width: 0;
-        height: 0;
-        opacity: 0;
-    }
+.reconnect p {
+    margin: 0;
+    color: var(--ink-soft);
+    text-wrap: balance;
+}
 
-    4.9% {
-        top: 40px;
-        left: 40px;
-        width: 0;
-        height: 0;
-        opacity: 0;
-    }
+#components-seconds-to-next-attempt {
+    font-variant-numeric: tabular-nums;
+}
 
-    5% {
-        top: 40px;
-        left: 40px;
-        width: 0;
-        height: 0;
-        opacity: 1;
-    }
+.reconnect-actions {
+    display: flex;
+    justify-content: center;
+}
+.reconnect-actions .btn {
+    margin-top: 20px;
+}
 
-    100% {
-        top: 0px;
-        left: 0px;
-        width: 80px;
-        height: 80px;
-        opacity: 0;
+@keyframes reconnect-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes reconnect-fade { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .reconnect[open],
+    .reconnect::backdrop {
+        animation: none;
     }
 }

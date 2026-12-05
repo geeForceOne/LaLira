@@ -8,11 +8,26 @@ retryButton.addEventListener("click", retry);
 const resumeButton = document.getElementById("components-resume-button");
 resumeButton.addEventListener("click", resume);
 
+// The logo (BrandMark) loops while a reconnect is under way and rests while the dialog waits for
+// a click (failed, paused); brand-motion.js watches data-motion.
+const mark = reconnectModal.querySelector("svg.brand-mark");
+const setLooping = on => on ? mark?.setAttribute("data-motion", "loop") : mark?.removeAttribute("data-motion");
+
+// Only reconnecting closes the dialog: Escape would leave a page that no longer works. closedby="none"
+// stops Escape where the browser supports it; elsewhere (and when Chrome ignores preventDefault
+// without a prior click) the dialog opens again at once.
+let disconnected = false;
+const hide = () => { disconnected = false; reconnectModal.close(); };
+reconnectModal.addEventListener("cancel", event => event.preventDefault());
+reconnectModal.addEventListener("close", () => disconnected ? reconnectModal.showModal() : setLooping(false));
+
 function handleReconnectStateChanged(event) {
+    setLooping(event.detail.state === "show" || event.detail.state === "retrying");
     if (event.detail.state === "show") {
+        disconnected = true;
         reconnectModal.showModal();
     } else if (event.detail.state === "hide") {
-        reconnectModal.close();
+        hide();
     } else if (event.detail.state === "failed") {
         document.addEventListener("visibilitychange", retryWhenDocumentBecomesVisible);
     } else if (event.detail.state === "rejected") {
@@ -22,6 +37,7 @@ function handleReconnectStateChanged(event) {
 
 async function retry() {
     document.removeEventListener("visibilitychange", retryWhenDocumentBecomesVisible);
+    setLooping(true);
 
     try {
         // Reconnect will asynchronously return:
@@ -36,22 +52,25 @@ async function retry() {
             if (!resumeSuccessful) {
                 location.reload();
             } else {
-                reconnectModal.close();
+                hide();
             }
         }
     } catch (err) {
         // We got an exception, server is currently unavailable
+        setLooping(false);
         document.addEventListener("visibilitychange", retryWhenDocumentBecomesVisible);
     }
 }
 
 async function resume() {
+    setLooping(true);
     try {
         const successful = await Blazor.resumeCircuit();
         if (!successful) {
             location.reload();
         }
     } catch {
+        setLooping(false);
         reconnectModal.classList.replace("components-reconnect-paused", "components-reconnect-resume-failed");
     }
 }
