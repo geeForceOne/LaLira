@@ -1,5 +1,11 @@
 # Release notes
 
+## 1.8.0 - 2026-12-05
+
+### Improved
+- LaLira now runs on .NET 11.
+- Minor fixes and updates.
+
 ## 1.7.3 - 2026-11-18
 
 ### Improved
