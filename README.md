@@ -61,7 +61,7 @@ dotnet test tests/LaLira.Tests
 docker compose up --build
 ```
 
-.NET 10, Blazor Server, SQLite. `src/LaLira.Core` holds all logic (no UI), so a future mobile app can reuse it; `src/LaLira.Web` is the web UI and host.
+.NET 11, Blazor Server, SQLite. `src/LaLira.Core` holds all logic (no UI), so a future mobile app can reuse it; `src/LaLira.Web` is the web UI and host.
 
 ## License
 

@@ -1,6 +1,6 @@
 # Build from the repository root:
 #   docker build -t lalira .
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 
 COPY src/LaLira.Core/LaLira.Core.csproj src/LaLira.Core/
@@ -16,7 +16,7 @@ RUN dotnet publish src/LaLira.Web/LaLira.Web.csproj -c Release -o /app -p:Inform
 
 # The regular (Ubuntu-based) runtime image ships ICU, which the app needs for German month names
 # and region formats such as de-CH. Don't switch to a chiseled or invariant-globalization image.
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS final
 WORKDIR /app
 COPY --from=build /app .
 

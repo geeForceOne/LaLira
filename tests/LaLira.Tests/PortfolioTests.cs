@@ -106,18 +106,18 @@ public sealed class PortfolioTests : IDisposable
     public void IsinCheckDigit(string isin, bool valid) => Assert.Equal(valid, Isin.IsValid(isin));
 
     [Theory]
-    [InlineData("12.5", "de-CH", 12.5)]
-    [InlineData("1’234.5", "de-CH", 1234.5)]
-    [InlineData("0,125", "de-CH", 0.125)]
-    [InlineData("1.234", "de-DE", 1234)]
-    [InlineData("1.234,56", "de-DE", 1234.56)]
-    [InlineData("12,3456", "de-DE", 12.3456)]
-    [InlineData("1,234", "en-US", 1234)]
-    [InlineData("87.1234", "en-US", 87.1234)]
-    public void DecimalsAreReadInTheRegionFormat(string text, string region, double expected)
+    [InlineData("12.5", "de-CH", "12.5")]
+    [InlineData("1’234.5", "de-CH", "1234.5")]
+    [InlineData("0,125", "de-CH", "0.125")]
+    [InlineData("1.234", "de-DE", "1234")]
+    [InlineData("1.234,56", "de-DE", "1234.56")]
+    [InlineData("12,3456", "de-DE", "12.3456")]
+    [InlineData("1,234", "en-US", "1234")]
+    [InlineData("87.1234", "en-US", "87.1234")]
+    public void DecimalsAreReadInTheRegionFormat(string text, string region, string expected)
     {
         Assert.True(Decimals.TryParse(text, CultureInfo.GetCultureInfo(region), out var value));
-        Assert.Equal((decimal)expected, value);
+        Assert.Equal(decimal.Parse(expected, CultureInfo.InvariantCulture), value);
     }
 
     [Theory]
